@@ -59,16 +59,9 @@ Welcome to the **Job Management** project documentation. This folder contains co
    - Responsive design
    - Color and typography standards
 
-### Workflow & Collaboration
+### Code Quality
 
-8. **[Git Workflow](./git-workflow.md)**
-   - Branch naming conventions
-   - Commit message standards
-   - Pull request process
-   - Code review guidelines
-   - Useful Git commands
-
-9. **[Code Review Checklist](./code-review-checklist.md)**
+8. **[Code Review Checklist](./code-review-checklist.md)**
    - Pre-review checklist
    - Code quality checks
    - Security considerations
@@ -90,9 +83,6 @@ Welcome to the **Job Management** project documentation. This folder contains co
    - [Component Patterns](./component-patterns.md)
    - [API Guidelines](./api-guidelines.md)
    - [Styling Guide](./styling-guide.md)
-
-3. **Understand Workflow**:
-   - [Git Workflow](./git-workflow.md)
    - [Code Review Checklist](./code-review-checklist.md)
 
 ### Before Starting a Task
@@ -100,14 +90,12 @@ Welcome to the **Job Management** project documentation. This folder contains co
 - [ ] Review relevant documentation sections
 - [ ] Understand naming conventions for your task
 - [ ] Check if similar patterns exist in the codebase
-- [ ] Create a feature branch following naming conventions
 
 ### Before Creating a Pull Request
 
 - [ ] Run `npm run check` to verify linting, formatting, and types
 - [ ] Review [Code Review Checklist](./code-review-checklist.md)
 - [ ] Update documentation if you changed any standards
-- [ ] Write clear commit messages following conventions
 
 ---
 
@@ -275,10 +263,9 @@ When contributing to this project:
 
 1. **Follow all documentation standards**
 2. **Run code quality checks** before committing
-3. **Write clear commit messages** following conventions
-4. **Update documentation** if you change standards
-5. **Request reviews** from team members
-6. **Address feedback** constructively
+3. **Update documentation** if you change standards
+4. **Request reviews** from team members
+5. **Address feedback** constructively
 
 ---
 
@@ -313,9 +300,7 @@ This documentation is a living document. When you notice:
 - ❌ Use `any` types
 - ❌ Hardcode values
 - ❌ Commit secrets or sensitive data
-- ❌ Push directly to main
 - ❌ Ignore TypeScript errors
-- ❌ Mix unrelated changes in one PR
 
 ---
 

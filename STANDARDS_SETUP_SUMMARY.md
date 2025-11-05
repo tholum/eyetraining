@@ -261,16 +261,7 @@ MUI styling standards:
 - Layout patterns
 - Best practices (no Tailwind)
 
-### 8. **git-workflow.md**
-Git and collaboration standards:
-- Branch naming conventions
-- Commit message format
-- Workflow (create, update, push)
-- Pull request process
-- Code review guidelines
-- Useful Git commands
-
-### 9. **code-review-checklist.md**
+### 8. **code-review-checklist.md**
 Comprehensive review checklist:
 - Code quality checks
 - Functionality verification
@@ -280,7 +271,7 @@ Comprehensive review checklist:
 - Documentation checks
 - Approval criteria
 
-### 10. **README.md** (docs folder)
+### 9. **README.md** (docs folder)
 Documentation index and quick start guide
 
 ---
@@ -417,7 +408,6 @@ npm run migration:show
 - ✅ API guidelines
 - ✅ TypeScript standards
 - ✅ Styling guide
-- ✅ Git workflow
 - ✅ Code review checklist
 
 ### Folder Structure: **100%**
