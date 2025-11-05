@@ -1,16 +1,20 @@
-import "reflect-metadata";
-import { DataSource, DataSourceOptions } from "typeorm";
-import { User } from "./entities/User";
+import 'reflect-metadata';
+import { DataSource, DataSourceOptions } from 'typeorm';
+import { User } from './entities/User';
 
 // Get database URL from environment
-const databaseUrl = process.env.DATABASE_URL || "sqlite:./database.sqlite";
+const databaseUrl = process.env.DATABASE_URL || 'sqlite:./database.sqlite';
+
+// Determine if we're in production
+const isProduction = process.env.NODE_ENV === 'production';
 
 // Common configuration for all database types
 const commonConfig: Partial<DataSourceOptions> = {
-  synchronize: true, // Auto-create tables (disable in production)
-  logging: false,
+  // IMPORTANT: Always use migrations, never synchronize in production
+  synchronize: false,
+  logging: process.env.DB_LOGGING === 'true' || false,
   entities: [User],
-  migrations: [],
+  migrations: ['src/lib/db/migrations/*.ts'],
   subscribers: [],
 };
 
