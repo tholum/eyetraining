@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   // Empty turbopack config to silence the warning
@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   // Disable edge runtime for all API routes and middleware
   experimental: {
     serverActions: {
-      bodySizeLimit: "2mb",
+      bodySizeLimit: '2mb',
     },
   },
 };

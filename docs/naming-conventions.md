@@ -453,8 +453,8 @@ interface UserCardProps {
 export function UserCard({ userId, onDelete }: UserCardProps) {}
 
 // ❌ Bad
-interface IUserCardProps {}  // Don't use "I" prefix
-interface Props {}           // Too generic
+interface IUserCardProps {} // Don't use "I" prefix
+interface Props {} // Too generic
 interface UserCardProperties {}
 ```
 
@@ -484,8 +484,8 @@ const DEFAULT_PAGE_SIZE = 20;
 const SESSION_TIMEOUT_MS = 3600000;
 
 // ❌ Bad
-const maxRetryAttempts = 3;  // camelCase
-const Max_Retry_Attempts = 3;  // Mixed case
+const maxRetryAttempts = 3; // camelCase
+const Max_Retry_Attempts = 3; // Mixed case
 ```
 
 ### Magic Numbers/Strings
@@ -497,10 +497,12 @@ const Max_Retry_Attempts = 3;  // Mixed case
 const HTTP_STATUS_OK = 200;
 const HTTP_STATUS_NOT_FOUND = 404;
 
-if (response.status === HTTP_STATUS_OK) {}
+if (response.status === HTTP_STATUS_OK) {
+}
 
 // ❌ Bad
-if (response.status === 200) {}  // Magic number
+if (response.status === 200) {
+} // Magic number
 ```
 
 ---
@@ -562,8 +564,8 @@ const minValue = 0;
 const dbConnection = {};
 
 // ❌ Bad
-const maximumCount = 100;  // Too verbose
-const databaseConnection = {};  // db is acceptable
+const maximumCount = 100; // Too verbose
+const databaseConnection = {}; // db is acceptable
 ```
 
 ---
@@ -588,24 +590,24 @@ npm run format
 
 ## Quick Reference
 
-| Type | Convention | Example |
-|------|-----------|---------|
-| Variables | camelCase | `userData`, `isActive` |
-| Constants | SCREAMING_SNAKE_CASE | `MAX_RETRIES`, `API_URL` |
-| Functions | camelCase + verb | `getUser()`, `handleClick()` |
-| Classes | PascalCase | `UserService`, `ApiClient` |
-| Interfaces | PascalCase (no I prefix) | `User`, `ApiResponse` |
-| Types | PascalCase | `Status`, `UserRole` |
-| Enums | PascalCase | `UserRole` |
-| Enum Values | SCREAMING_SNAKE_CASE | `ADMIN`, `USER` |
-| Components | PascalCase | `UserCard`, `Header` |
-| Component Files | PascalCase.tsx | `UserCard.tsx` |
-| Utility Files | camelCase.ts | `formatDate.ts` |
-| Folders | lowercase-dash or camelCase | `user-settings/`, `lib/` |
-| Tables | lowercase_plural | `users`, `job_applications` |
-| Columns | snake_case | `user_id`, `first_name` |
-| Entity Classes | PascalCase (singular) | `User`, `JobApplication` |
-| Entity Properties | camelCase | `firstName`, `createdAt` |
+| Type              | Convention                  | Example                      |
+| ----------------- | --------------------------- | ---------------------------- |
+| Variables         | camelCase                   | `userData`, `isActive`       |
+| Constants         | SCREAMING_SNAKE_CASE        | `MAX_RETRIES`, `API_URL`     |
+| Functions         | camelCase + verb            | `getUser()`, `handleClick()` |
+| Classes           | PascalCase                  | `UserService`, `ApiClient`   |
+| Interfaces        | PascalCase (no I prefix)    | `User`, `ApiResponse`        |
+| Types             | PascalCase                  | `Status`, `UserRole`         |
+| Enums             | PascalCase                  | `UserRole`                   |
+| Enum Values       | SCREAMING_SNAKE_CASE        | `ADMIN`, `USER`              |
+| Components        | PascalCase                  | `UserCard`, `Header`         |
+| Component Files   | PascalCase.tsx              | `UserCard.tsx`               |
+| Utility Files     | camelCase.ts                | `formatDate.ts`              |
+| Folders           | lowercase-dash or camelCase | `user-settings/`, `lib/`     |
+| Tables            | lowercase_plural            | `users`, `job_applications`  |
+| Columns           | snake_case                  | `user_id`, `first_name`      |
+| Entity Classes    | PascalCase (singular)       | `User`, `JobApplication`     |
+| Entity Properties | camelCase                   | `firstName`, `createdAt`     |
 
 ---
 

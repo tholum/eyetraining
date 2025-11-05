@@ -14,7 +14,7 @@
  * @example
  * formatDate(new Date('2025-01-15')) // "January 15, 2025"
  */
-export function formatDate(date: Date, locale: string = 'en-US'): string {
+export function formatDate(date: Date, locale = 'en-US'): string {
   return date.toLocaleDateString(locale, {
     year: 'numeric',
     month: 'long',
@@ -78,26 +78,26 @@ export function getRelativeTime(date: Date): string {
 
   const diffInMinutes = Math.floor(diffInSeconds / 60);
   if (diffInMinutes < 60) {
-    return `${diffInMinutes} minute${diffInMinutes > 1 ? 's' : ''} ago`;
+    return `${String(diffInMinutes)} minute${diffInMinutes > 1 ? 's' : ''} ago`;
   }
 
   const diffInHours = Math.floor(diffInMinutes / 60);
   if (diffInHours < 24) {
-    return `${diffInHours} hour${diffInHours > 1 ? 's' : ''} ago`;
+    return `${String(diffInHours)} hour${diffInHours > 1 ? 's' : ''} ago`;
   }
 
   const diffInDays = Math.floor(diffInHours / 24);
   if (diffInDays < 30) {
-    return `${diffInDays} day${diffInDays > 1 ? 's' : ''} ago`;
+    return `${String(diffInDays)} day${diffInDays > 1 ? 's' : ''} ago`;
   }
 
   const diffInMonths = Math.floor(diffInDays / 30);
   if (diffInMonths < 12) {
-    return `${diffInMonths} month${diffInMonths > 1 ? 's' : ''} ago`;
+    return `${String(diffInMonths)} month${diffInMonths > 1 ? 's' : ''} ago`;
   }
 
   const diffInYears = Math.floor(diffInMonths / 12);
-  return `${diffInYears} year${diffInYears > 1 ? 's' : ''} ago`;
+  return `${String(diffInYears)} year${diffInYears > 1 ? 's' : ''} ago`;
 }
 
 /**

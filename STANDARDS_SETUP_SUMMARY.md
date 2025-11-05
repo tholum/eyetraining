@@ -9,9 +9,11 @@ This document summarizes all the opinionated naming conventions, standards, and 
 ## 📦 Dependencies Installed
 
 ### Production
+
 - **zod** - Schema validation library
 
 ### Development
+
 - **prettier** - Code formatter
 - **eslint-config-prettier** - Prettier integration with ESLint
 - **eslint-plugin-prettier** - Prettier as ESLint rule
@@ -21,6 +23,7 @@ This document summarizes all the opinionated naming conventions, standards, and 
 - **eslint-plugin-sonarjs** - Code quality linting
 
 ### Removed
+
 - **@tailwindcss/postcss** - Tailwind CSS (project now uses MUI exclusively)
 
 ---
@@ -28,9 +31,11 @@ This document summarizes all the opinionated naming conventions, standards, and 
 ## 🔧 Configuration Files Created/Updated
 
 ### 1. ESLint Configuration
+
 **File**: `eslint.config.mjs`
 
 **Features**:
+
 - ESLint 9 flat config format
 - TypeScript strict type checking
 - Security plugin enabled
@@ -40,6 +45,7 @@ This document summarizes all the opinionated naming conventions, standards, and 
 - Custom rules for React/Next.js
 
 **Key Rules**:
+
 - Naming conventions enforced (@typescript-eslint/naming-convention)
 - No `any` types allowed
 - Explicit return types recommended
@@ -48,9 +54,11 @@ This document summarizes all the opinionated naming conventions, standards, and 
 - Code complexity limits
 
 ### 2. Prettier Configuration
+
 **File**: `.prettierrc`
 
 **Settings**:
+
 - Single quotes
 - 2-space indentation
 - Trailing commas
@@ -67,12 +75,15 @@ This document summarizes all the opinionated naming conventions, standards, and 
   8. Relative imports
 
 **File**: `.prettierignore`
+
 - Ignores build outputs, dependencies, generated files
 
 ### 3. EditorConfig
+
 **File**: `.editorconfig`
 
 **Purpose**: Ensure consistent editor settings across the team
+
 - UTF-8 encoding
 - LF line endings
 - 2-space indentation
@@ -80,9 +91,11 @@ This document summarizes all the opinionated naming conventions, standards, and 
 - Insert final newline
 
 ### 4. TypeScript Configuration
+
 **File**: `tsconfig.json`
 
 **Updated with strict rules**:
+
 - `strict: true`
 - `noUnusedLocals: true`
 - `noUnusedParameters: true`
@@ -92,9 +105,11 @@ This document summarizes all the opinionated naming conventions, standards, and 
 - Additional path aliases for better imports
 
 ### 5. Package.json Scripts
+
 **File**: `package.json`
 
 **New Scripts**:
+
 ```json
 {
   "lint": "eslint .",
@@ -113,23 +128,29 @@ This document summarizes all the opinionated naming conventions, standards, and 
 ```
 
 ### 6. Database Configuration
+
 **File**: `src/lib/db/config.ts`
 
 **Changes**:
+
 - **Disabled `synchronize`** - Now uses migrations exclusively
 - Configured migrations path
 - Added logging control via environment variable
 
 **File**: `src/lib/db/data-source.ts`
+
 - Created for TypeORM CLI usage
 
 **Migration**: `src/lib/db/migrations/1730829600000-CreateUsersTable.ts`
+
 - Initial migration for users table
 
 ### 7. Global Styles
+
 **File**: `src/app/globals.css`
 
 **Updated**:
+
 - Removed Tailwind CSS imports
 - Removed Tailwind directives
 - Minimal global styles (CSS variables for theming)
@@ -192,7 +213,9 @@ src/
 All documentation is in the `docs/` folder:
 
 ### 1. **naming-conventions.md**
+
 Comprehensive naming standards for:
+
 - Variables (camelCase)
 - Constants (SCREAMING_SNAKE_CASE)
 - Functions (camelCase with verb prefix)
@@ -203,7 +226,9 @@ Comprehensive naming standards for:
 - Quick reference table
 
 ### 2. **folder-structure.md**
+
 Project organization guide:
+
 - Next.js App Router structure
 - Route groups
 - Component organization
@@ -212,7 +237,9 @@ Project organization guide:
 - File naming conventions
 
 ### 3. **database-standards.md**
+
 Database design and TypeORM usage:
+
 - Naming conventions (tables, columns, foreign keys)
 - Entity design patterns
 - Relationships (One-to-Many, Many-to-Many, One-to-One)
@@ -222,7 +249,9 @@ Database design and TypeORM usage:
 - Best practices
 
 ### 4. **component-patterns.md**
+
 React/Next.js component guidelines:
+
 - Component structure
 - Server vs Client components
 - Props patterns
@@ -232,7 +261,9 @@ React/Next.js component guidelines:
 - Performance optimization
 
 ### 5. **api-guidelines.md**
+
 API route standards:
+
 - Route structure and organization
 - HTTP methods and status codes
 - Request validation with Zod
@@ -242,7 +273,9 @@ API route standards:
 - Best practices
 
 ### 6. **typescript-standards.md**
+
 TypeScript usage guidelines:
+
 - Type annotations
 - Interfaces vs Types
 - Generics
@@ -252,7 +285,9 @@ TypeScript usage guidelines:
 - Common pitfalls to avoid
 
 ### 7. **styling-guide.md**
+
 MUI styling standards:
+
 - Theme configuration
 - Using sx prop
 - Component variants
@@ -262,7 +297,9 @@ MUI styling standards:
 - Best practices (no Tailwind)
 
 ### 8. **code-review-checklist.md**
+
 Comprehensive review checklist:
+
 - Code quality checks
 - Functionality verification
 - Security review
@@ -272,6 +309,7 @@ Comprehensive review checklist:
 - Approval criteria
 
 ### 9. **README.md** (docs folder)
+
 Documentation index and quick start guide
 
 ---
@@ -279,6 +317,7 @@ Documentation index and quick start guide
 ## 🎯 Naming Convention Summary
 
 ### Variables & Functions
+
 - Variables: `camelCase` (e.g., `userData`, `isActive`)
 - Constants: `SCREAMING_SNAKE_CASE` (e.g., `MAX_RETRIES`)
 - Functions: `camelCase` with verb (e.g., `getUser()`, `handleClick()`)
@@ -286,18 +325,21 @@ Documentation index and quick start guide
 - Booleans: `is/has/should/can` prefix (e.g., `isLoading`, `hasPermission`)
 
 ### Types & Classes
+
 - Interfaces: `PascalCase`, no `I` prefix (e.g., `User`, `ApiResponse`)
 - Types: `PascalCase` (e.g., `Status`, `UserRole`)
 - Classes: `PascalCase` (e.g., `UserService`, `ApiClient`)
 - Enums: `PascalCase` name, `SCREAMING_SNAKE_CASE` values
 
 ### Files & Folders
+
 - React components: `PascalCase.tsx` (e.g., `UserCard.tsx`)
 - Utilities/hooks: `camelCase.ts` (e.g., `formatDate.ts`, `useAuth.ts`)
 - Page routes: `page.tsx`, `layout.tsx`, `route.ts`
 - Folders: `lowercase-dash` or `camelCase`
 
 ### Database
+
 - Tables: `lowercase_plural` (e.g., `users`, `job_applications`)
 - Columns: `snake_case` (e.g., `user_id`, `first_name`, `created_at`)
 - Foreign keys: `{table}_id` (e.g., `user_id`, `company_id`)
@@ -310,11 +352,13 @@ Documentation index and quick start guide
 ### Before Starting Development
 
 1. **Install dependencies** (if not done):
+
    ```bash
    npm install
    ```
 
 2. **Run initial migration** (if database doesn't exist):
+
    ```bash
    npm run migration:run
    ```
@@ -327,6 +371,7 @@ Documentation index and quick start guide
 ### Development Workflow
 
 1. **Create a feature branch**:
+
    ```bash
    git checkout -b feature/123-add-new-feature
    ```
@@ -334,17 +379,20 @@ Documentation index and quick start guide
 2. **Write code** following all conventions
 
 3. **Before committing**:
+
    ```bash
    npm run check:fix  # Auto-fix formatting and linting
    npm run type-check  # Verify TypeScript
    ```
 
 4. **Commit with conventional message**:
+
    ```bash
    git commit -m "feat(users): add user profile page"
    ```
 
 5. **Push and create PR**:
+
    ```bash
    git push -u origin feature/123-add-new-feature
    ```
@@ -375,6 +423,7 @@ npm run migration:show
 ## ✅ What's Enforced
 
 ### Automatically Enforced
+
 - ✅ Code formatting (Prettier)
 - ✅ Import sorting (Prettier plugin)
 - ✅ Basic naming conventions (ESLint)
@@ -383,6 +432,7 @@ npm run migration:show
 - ✅ Code quality issues (SonarJS)
 
 ### Manually Enforced (Code Review)
+
 - Database naming conventions
 - Component organization
 - API response format
@@ -394,6 +444,7 @@ npm run migration:show
 ## 📊 Standards Coverage
 
 ### Code Quality: **100%**
+
 - ✅ ESLint with strict rules
 - ✅ Prettier formatting
 - ✅ TypeScript strict mode
@@ -401,6 +452,7 @@ npm run migration:show
 - ✅ Code complexity checks
 
 ### Documentation: **100%**
+
 - ✅ Naming conventions
 - ✅ Folder structure
 - ✅ Database standards
@@ -411,6 +463,7 @@ npm run migration:show
 - ✅ Code review checklist
 
 ### Folder Structure: **100%**
+
 - ✅ Enhanced lib/ structure
 - ✅ Component organization
 - ✅ Validation schemas
@@ -420,6 +473,7 @@ npm run migration:show
 - ✅ Repositories
 
 ### Configuration: **100%**
+
 - ✅ ESLint configured
 - ✅ Prettier configured
 - ✅ TypeScript strict mode
@@ -434,6 +488,7 @@ npm run migration:show
 1. **Familiarize yourself** with the documentation in `docs/`
 
 2. **Run the checks**:
+
    ```bash
    npm run check
    ```

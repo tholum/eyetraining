@@ -4,14 +4,15 @@
  * Custom repository methods for User entity.
  * Extends TypeORM repository with custom query methods.
  */
+import type { Repository } from 'typeorm';
 
+import { User, UserRole } from '../entities/User';
 import { getDataSource } from '../init';
-import { User } from '../entities/User';
 
 /**
  * Get User repository with custom methods
  */
-export function getUserRepository() {
+export function getUserRepository(): Repository<User> & UserRepositoryCustomMethods {
   const dataSource = getDataSource();
 
   return dataSource.getRepository(User).extend({
@@ -42,7 +43,7 @@ export function getUserRepository() {
      */
     async findActiveUsers(): Promise<User[]> {
       return this.find({
-        where: { role: 'user' },
+        where: { role: UserRole.USER },
         select: ['id', 'email', 'username', 'role', 'createdAt'],
         order: { createdAt: 'DESC' },
       });
@@ -55,7 +56,7 @@ export function getUserRepository() {
      */
     async findAdmins(): Promise<User[]> {
       return this.find({
-        where: { role: 'admin' },
+        where: { role: UserRole.ADMIN },
         select: ['id', 'email', 'username', 'role'],
       });
     },
@@ -98,7 +99,7 @@ export function getUserRepository() {
      * @param perPage - Items per page
      * @returns Paginated users and total count
      */
-    async findPaginated(page: number = 1, perPage: number = 20) {
+    async findPaginated(page = 1, perPage = 20) {
       const [users, total] = await this.findAndCount({
         select: ['id', 'email', 'username', 'role', 'createdAt'],
         skip: (page - 1) * perPage,
@@ -120,6 +121,31 @@ export function getUserRepository() {
 }
 
 /**
+ * Custom methods added to the User repository
+ */
+interface UserRepositoryCustomMethods {
+  findByEmail(email: string): Promise<User | null>;
+  findByUsername(username: string): Promise<User | null>;
+  findActiveUsers(): Promise<User[]>;
+  findAdmins(): Promise<User[]>;
+  emailExists(email: string): Promise<boolean>;
+  usernameExists(username: string): Promise<boolean>;
+  getUserCount(): Promise<number>;
+  findPaginated(
+    page?: number,
+    perPage?: number,
+  ): Promise<{
+    users: User[];
+    meta: {
+      page: number;
+      perPage: number;
+      total: number;
+      totalPages: number;
+    };
+  }>;
+}
+
+/**
  * Export type for repository
  */
-export type UserRepository = ReturnType<typeof getUserRepository>;
+export type UserRepository = Repository<User> & UserRepositoryCustomMethods;

@@ -1,33 +1,34 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from 'react';
+
+import AddIcon from '@mui/icons-material/Add';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
 import {
+  Alert,
   Box,
-  Typography,
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  FormControl,
+  IconButton,
+  InputLabel,
+  MenuItem,
   Paper,
+  Select,
+  Snackbar,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
-  IconButton,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
   TextField,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  Alert,
-  Snackbar,
-} from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
+  Typography,
+} from '@mui/material';
 
 interface User {
   id: number;
@@ -37,138 +38,149 @@ interface User {
   createdAt: string;
 }
 
-export default function UsersPage() {
+export default function UsersPage(): React.JSX.Element {
   const [users, setUsers] = useState<User[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [openDialog, setOpenDialog] = useState(false);
-  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [openDialog, setOpenDialog] = useState<boolean>(false);
+  const [openDeleteDialog, setOpenDeleteDialog] = useState<boolean>(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [deletingUser, setDeletingUser] = useState<User | null>(null);
-  const [snackbar, setSnackbar] = useState({
+  const [snackbar, setSnackbar] = useState<{
+    open: boolean;
+    message: string;
+    severity: 'success' | 'error';
+  }>({
     open: false,
-    message: "",
-    severity: "success" as "success" | "error",
+    message: '',
+    severity: 'success',
   });
 
-  const [formData, setFormData] = useState({
-    username: "",
-    email: "",
-    password: "",
-    role: "user",
+  const [formData, setFormData] = useState<{
+    username: string;
+    email: string;
+    password: string;
+    role: string;
+  }>({
+    username: '',
+    email: '',
+    password: '',
+    role: 'user',
   });
 
-  useEffect(() => {
-    fetchUsers();
-  }, []);
-
-  const fetchUsers = async () => {
+  const fetchUsers = async (): Promise<void> => {
     try {
-      const response = await fetch("/api/users");
+      const response = await fetch('/api/users');
       if (response.ok) {
-        const data = await response.json();
+        const data = (await response.json()) as User[];
         setUsers(data);
       }
     } catch (error) {
-      console.error("Error fetching users:", error);
+      console.error('Error fetching users:', error);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleOpenDialog = (user?: User) => {
+  useEffect(() => {
+    void fetchUsers();
+  }, []);
+
+  const handleOpenDialog = (user?: User): void => {
     if (user) {
       setEditingUser(user);
       setFormData({
         username: user.username,
         email: user.email,
-        password: "",
+        password: '',
         role: user.role,
       });
     } else {
       setEditingUser(null);
       setFormData({
-        username: "",
-        email: "",
-        password: "",
-        role: "user",
+        username: '',
+        email: '',
+        password: '',
+        role: 'user',
       });
     }
     setOpenDialog(true);
   };
 
-  const handleCloseDialog = () => {
+  const handleCloseDialog = (): void => {
     setOpenDialog(false);
     setEditingUser(null);
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (): Promise<void> => {
     try {
-      const url = editingUser ? `/api/users/${editingUser.id}` : "/api/users";
-      const method = editingUser ? "PATCH" : "POST";
+      const url = editingUser ? `/api/users/${String(editingUser.id)}` : '/api/users';
+      const method = editingUser ? 'PATCH' : 'POST';
 
       const response = await fetch(url, {
         method,
-        headers: { "Content-Type": "application/json" },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
       if (response.ok) {
         setSnackbar({
           open: true,
-          message: editingUser
-            ? "User updated successfully"
-            : "User created successfully",
-          severity: "success",
+          message: editingUser ? 'User updated successfully' : 'User created successfully',
+          severity: 'success',
         });
         handleCloseDialog();
-        fetchUsers();
+        void fetchUsers();
       } else {
-        const error = await response.json();
+        const error = (await response.json()) as { error?: string };
         setSnackbar({
           open: true,
-          message: error.error || "Failed to save user",
-          severity: "error",
+          message: error.error ?? 'Failed to save user',
+          severity: 'error',
         });
       }
     } catch (error) {
+      console.error('Error saving user:', error);
       setSnackbar({
         open: true,
-        message: "An error occurred",
-        severity: "error",
+        message: 'An error occurred',
+        severity: 'error',
       });
     }
   };
 
-  const handleDelete = async () => {
-    if (!deletingUser) return;
+  const handleDelete = async (): Promise<void> => {
+    if (!deletingUser) {
+      return;
+    }
 
     try {
-      const response = await fetch(`/api/users/${deletingUser.id}`, {
-        method: "DELETE",
+      const response = await fetch(`/api/users/${String(deletingUser.id)}`, {
+        method: 'DELETE',
       });
 
       if (response.ok) {
         setSnackbar({
           open: true,
-          message: "User deleted successfully",
-          severity: "success",
+          message: 'User deleted successfully',
+          severity: 'success',
         });
         setOpenDeleteDialog(false);
         setDeletingUser(null);
-        fetchUsers();
+        void fetchUsers();
       } else {
-        const error = await response.json();
+        const error = (await response.json()) as { error?: string };
         setSnackbar({
           open: true,
-          message: error.error || "Failed to delete user",
-          severity: "error",
+          message: error.error ?? 'Failed to delete user',
+          severity: 'error',
         });
       }
     } catch (error) {
+      console.error('Error deleting user:', error);
       setSnackbar({
         open: true,
-        message: "An error occurred",
-        severity: "error",
+        message: 'An error occurred',
+        severity: 'error',
       });
     }
   };
@@ -181,17 +193,19 @@ export default function UsersPage() {
     <Box>
       <Box
         sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
           mb: 3,
         }}
       >
         <Typography variant="h4">User Management</Typography>
         <Button
-          variant="contained"
           startIcon={<AddIcon />}
-          onClick={() => handleOpenDialog()}
+          variant="contained"
+          onClick={() => {
+            handleOpenDialog();
+          }}
         >
           Add User
         </Button>
@@ -216,13 +230,13 @@ export default function UsersPage() {
                 <TableCell>{user.username}</TableCell>
                 <TableCell>{user.email}</TableCell>
                 <TableCell>{user.role}</TableCell>
-                <TableCell>
-                  {new Date(user.createdAt).toLocaleDateString()}
-                </TableCell>
+                <TableCell>{new Date(user.createdAt).toLocaleDateString()}</TableCell>
                 <TableCell align="right">
                   <IconButton
                     color="primary"
-                    onClick={() => handleOpenDialog(user)}
+                    onClick={() => {
+                      handleOpenDialog(user);
+                    }}
                   >
                     <EditIcon />
                   </IconButton>
@@ -243,46 +257,44 @@ export default function UsersPage() {
       </TableContainer>
 
       {/* Create/Edit Dialog */}
-      <Dialog open={openDialog} onClose={handleCloseDialog} maxWidth="sm" fullWidth>
-        <DialogTitle>
-          {editingUser ? "Edit User" : "Create New User"}
-        </DialogTitle>
+      <Dialog fullWidth maxWidth="sm" open={openDialog} onClose={handleCloseDialog}>
+        <DialogTitle>{editingUser ? 'Edit User' : 'Create New User'}</DialogTitle>
         <DialogContent>
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mt: 2 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}>
             <TextField
-              label="Username"
               fullWidth
+              label="Username"
               value={formData.username}
-              onChange={(e) =>
-                setFormData({ ...formData, username: e.target.value })
-              }
+              onChange={(e) => {
+                setFormData({ ...formData, username: e.target.value });
+              }}
             />
             <TextField
+              fullWidth
               label="Email"
               type="email"
-              fullWidth
               value={formData.email}
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
+              onChange={(e) => {
+                setFormData({ ...formData, email: e.target.value });
+              }}
             />
             <TextField
-              label={editingUser ? "New Password (optional)" : "Password"}
-              type="password"
               fullWidth
+              label={editingUser ? 'New Password (optional)' : 'Password'}
+              type="password"
               value={formData.password}
-              onChange={(e) =>
-                setFormData({ ...formData, password: e.target.value })
-              }
+              onChange={(e) => {
+                setFormData({ ...formData, password: e.target.value });
+              }}
             />
             <FormControl fullWidth>
               <InputLabel>Role</InputLabel>
               <Select
-                value={formData.role}
                 label="Role"
-                onChange={(e) =>
-                  setFormData({ ...formData, role: e.target.value })
-                }
+                value={formData.role}
+                onChange={(e) => {
+                  setFormData({ ...formData, role: e.target.value });
+                }}
               >
                 <MenuItem value="user">User</MenuItem>
                 <MenuItem value="admin">Admin</MenuItem>
@@ -292,14 +304,24 @@ export default function UsersPage() {
         </DialogContent>
         <DialogActions>
           <Button onClick={handleCloseDialog}>Cancel</Button>
-          <Button onClick={handleSubmit} variant="contained">
-            {editingUser ? "Update" : "Create"}
+          <Button
+            variant="contained"
+            onClick={() => {
+              void handleSubmit();
+            }}
+          >
+            {editingUser ? 'Update' : 'Create'}
           </Button>
         </DialogActions>
       </Dialog>
 
       {/* Delete Confirmation Dialog */}
-      <Dialog open={openDeleteDialog} onClose={() => setOpenDeleteDialog(false)}>
+      <Dialog
+        open={openDeleteDialog}
+        onClose={() => {
+          setOpenDeleteDialog(false);
+        }}
+      >
         <DialogTitle>Confirm Delete</DialogTitle>
         <DialogContent>
           <Typography>
@@ -307,8 +329,20 @@ export default function UsersPage() {
           </Typography>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpenDeleteDialog(false)}>Cancel</Button>
-          <Button onClick={handleDelete} color="error" variant="contained">
+          <Button
+            onClick={() => {
+              setOpenDeleteDialog(false);
+            }}
+          >
+            Cancel
+          </Button>
+          <Button
+            color="error"
+            variant="contained"
+            onClick={() => {
+              void handleDelete();
+            }}
+          >
             Delete
           </Button>
         </DialogActions>
@@ -316,9 +350,11 @@ export default function UsersPage() {
 
       {/* Snackbar for notifications */}
       <Snackbar
-        open={snackbar.open}
         autoHideDuration={6000}
-        onClose={() => setSnackbar({ ...snackbar, open: false })}
+        open={snackbar.open}
+        onClose={() => {
+          setSnackbar({ ...snackbar, open: false });
+        }}
       >
         <Alert severity={snackbar.severity}>{snackbar.message}</Alert>
       </Snackbar>

@@ -4,20 +4,22 @@
  * Zod schemas for validating user-related data in API routes.
  * These schemas enforce data integrity at the API boundary.
  */
-
 import { z } from 'zod';
 
 /**
  * Schema for creating a new user
  */
 export const createUserSchema = z.object({
-  email: z.string().email('Invalid email format').max(255),
+  email: z.email().max(255),
   password: z.string().min(8, 'Password must be at least 8 characters').max(100),
   username: z
     .string()
     .min(3, 'Username must be at least 3 characters')
     .max(50)
-    .regex(/^[a-zA-Z0-9_-]+$/, 'Username can only contain letters, numbers, hyphens, and underscores'),
+    .regex(
+      /^[a-zA-Z0-9_-]+$/,
+      'Username can only contain letters, numbers, hyphens, and underscores',
+    ),
   role: z.enum(['admin', 'user']).default('user'),
 });
 
@@ -34,14 +36,16 @@ export const updateUserSchema = createUserSchema
 /**
  * Schema for updating password
  */
-export const updatePasswordSchema = z.object({
-  currentPassword: z.string().min(1, 'Current password is required'),
-  newPassword: z.string().min(8, 'New password must be at least 8 characters').max(100),
-  confirmPassword: z.string(),
-}).refine((data) => data.newPassword === data.confirmPassword, {
-  message: 'Passwords do not match',
-  path: ['confirmPassword'],
-});
+export const updatePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Current password is required'),
+    newPassword: z.string().min(8, 'New password must be at least 8 characters').max(100),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: 'Passwords do not match',
+    path: ['confirmPassword'],
+  });
 
 /**
  * Schema for user ID parameter validation

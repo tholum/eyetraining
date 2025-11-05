@@ -29,7 +29,7 @@ export const PROTECTED_ROUTES = {
 export const API_ROUTES = {
   AUTH: '/api/auth',
   USERS: '/api/users',
-  USER_BY_ID: (id: number) => `/api/users/${id}` as const,
+  USER_BY_ID: (id: number): string => `/api/users/${String(id)}`,
 } as const;
 
 /**

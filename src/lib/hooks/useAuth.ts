@@ -8,6 +8,8 @@
 
 import { useSession } from 'next-auth/react';
 
+import { UserRole } from '@/lib/db/entities/User';
+
 /**
  * Hook to access authentication state
  *
@@ -23,7 +25,22 @@ import { useSession } from 'next-auth/react';
  *   return <div>Welcome {user.email}</div>;
  * }
  */
-export function useAuth() {
+interface UseAuthReturn {
+  user: { id: string; name: string; email: string; role: string } | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  isAdmin: boolean;
+  session:
+    | {
+        user: { id: string; name: string; email: string; role: string };
+        expires: string;
+      }
+    | null
+    | undefined;
+  status: 'loading' | 'authenticated' | 'unauthenticated';
+}
+
+export function useAuth(): UseAuthReturn {
   const session = useSession();
 
   return {
@@ -45,7 +62,7 @@ export function useAuth() {
     /**
      * Whether the user is an admin
      */
-    isAdmin: session.data?.user?.role === 'admin',
+    isAdmin: session.data?.user ? session.data.user.role === UserRole.ADMIN : false,
 
     /**
      * Raw session object

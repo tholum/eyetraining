@@ -87,7 +87,7 @@ export const theme = createTheme({
       lineHeight: 1.5,
     },
   },
-  spacing: 8,  // Base spacing unit
+  spacing: 8, // Base spacing unit
   shape: {
     borderRadius: 8,
   },
@@ -264,11 +264,11 @@ const StyledCard = styled(Box)(({ theme }) => ({
 
 ```typescript
 theme.breakpoints.values = {
-  xs: 0,      // Phone
-  sm: 600,    // Tablet
-  md: 900,    // Small laptop
-  lg: 1200,   // Desktop
-  xl: 1536,   // Large desktop
+  xs: 0, // Phone
+  sm: 600, // Tablet
+  md: 900, // Small laptop
+  lg: 1200, // Desktop
+  xl: 1536, // Large desktop
 };
 ```
 

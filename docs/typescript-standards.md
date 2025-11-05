@@ -50,12 +50,12 @@ const user: User | null = null;
 const items: string[] = [];
 
 // ✅ Good - Type inference works
-const name = 'John';  // Inferred as string
-const count = 0;      // Inferred as number
-const active = true;  // Inferred as boolean
+const name = 'John'; // Inferred as string
+const count = 0; // Inferred as number
+const active = true; // Inferred as boolean
 
 // ❌ Bad - Unnecessary annotation
-const message: string = 'Hello';  // Type is obvious
+const message: string = 'Hello'; // Type is obvious
 ```
 
 ### Functions
@@ -65,7 +65,7 @@ const message: string = 'Hello';  // Type is obvious
 ```typescript
 // ✅ Good
 export function getUser(id: number): User | null {
-  return users.find(u => u.id === id) ?? null;
+  return users.find((u) => u.id === id) ?? null;
 }
 
 export async function fetchUsers(): Promise<User[]> {
@@ -75,7 +75,7 @@ export async function fetchUsers(): Promise<User[]> {
 
 // ⚠️ Acceptable for internal/small functions
 function add(a: number, b: number) {
-  return a + b;  // Return type inferred
+  return a + b; // Return type inferred
 }
 ```
 
@@ -116,6 +116,7 @@ interface UserRepository {
 ```
 
 **Benefits**:
+
 - Better error messages
 - Can be extended
 - Declaration merging
@@ -133,9 +134,7 @@ type ID = string | number;
 type UserWithRoles = User & { roles: Role[] };
 
 // ✅ Good - Complex types
-type ApiResponse<T> =
-  | { success: true; data: T }
-  | { success: false; error: string };
+type ApiResponse<T> = { success: true; data: T } | { success: false; error: string };
 ```
 
 ### Extension
@@ -176,8 +175,8 @@ function firstElement<T>(array: T[]): T | undefined {
 }
 
 // Usage
-const num = identity<number>(123);  // Explicit
-const str = identity('hello');      // Inferred
+const num = identity<number>(123); // Explicit
+const str = identity('hello'); // Inferred
 ```
 
 ### Generic Interfaces
@@ -207,7 +206,7 @@ interface HasId {
 }
 
 function findById<T extends HasId>(items: T[], id: number): T | undefined {
-  return items.find(item => item.id === id);
+  return items.find((item) => item.id === id);
 }
 ```
 
@@ -249,12 +248,7 @@ interface User {
 }
 
 function isUser(value: unknown): value is User {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'id' in value &&
-    'email' in value
-  );
+  return typeof value === 'object' && value !== null && 'id' in value && 'email' in value;
 }
 
 // Usage
@@ -312,7 +306,7 @@ type RequiredUser = Required<Partial<User>>;
 
 ```typescript
 // Object with specific key/value types
-type UserMap = Record<number, User>;  // { [id: number]: User }
+type UserMap = Record<number, User>; // { [id: number]: User }
 type StatusMap = Record<Status, string>;
 ```
 
@@ -326,7 +320,7 @@ function createUser() {
   };
 }
 
-type User = ReturnType<typeof createUser>;  // Extract return type
+type User = ReturnType<typeof createUser>; // Extract return type
 ```
 
 ---
@@ -379,8 +373,8 @@ type IsString<T> = T extends string ? true : false;
 type ArrayElement<T> = T extends Array<infer U> ? U : never;
 
 // Usage
-type Str = ArrayElement<string[]>;  // string
-type Num = ArrayElement<number[]>;  // number
+type Str = ArrayElement<string[]>; // string
+type Num = ArrayElement<number[]>; // number
 ```
 
 ---
@@ -412,7 +406,7 @@ const user = data as User;
 
 // ✅ Good - Use type guard
 if (isUser(data)) {
-  const user = data;  // Type narrowed safely
+  const user = data; // Type narrowed safely
 }
 ```
 
@@ -421,12 +415,12 @@ if (isUser(data)) {
 ```typescript
 // ❌ Inconsistent
 interface User {
-  email: string | undefined;  // Always present, might be undefined
+  email: string | undefined; // Always present, might be undefined
 }
 
 // ✅ Better
 interface User {
-  email?: string;  // Might not be present
+  email?: string; // Might not be present
 }
 ```
 
@@ -456,12 +450,14 @@ if (!user) {
 5. **Prefer `unknown`** over `any` for truly unknown types
 6. **Use `const` assertions** for literal types:
    ```typescript
-   const colors = ['red', 'blue'] as const;  // readonly ['red', 'blue']
+   const colors = ['red', 'blue'] as const; // readonly ['red', 'blue']
    ```
 7. **Export types** alongside values:
    ```typescript
-   export interface User { /* ... */ }
-   export type { User };  // Explicit type export
+   export interface User {
+     /* ... */
+   }
+   export type { User }; // Explicit type export
    ```
 
 ### ❌ Don't

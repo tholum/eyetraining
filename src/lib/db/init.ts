@@ -1,11 +1,12 @@
-import "reflect-metadata";
-import { AppDataSource } from "./config";
-import { User, UserRole } from "./entities/User";
-import bcrypt from "bcryptjs";
+import bcrypt from 'bcryptjs';
+import 'reflect-metadata';
+
+import { AppDataSource } from './config';
+import { User, UserRole } from './entities/User';
 
 let isInitialized = false;
 
-export async function initializeDatabase() {
+export async function initializeDatabase(): Promise<typeof AppDataSource> {
   if (isInitialized) {
     return AppDataSource;
   }
@@ -13,7 +14,7 @@ export async function initializeDatabase() {
   try {
     if (!AppDataSource.isInitialized) {
       await AppDataSource.initialize();
-      console.log("✅ Database connection established");
+      console.warn('✅ Database connection established');
     }
 
     // Create default admin user from environment variables
@@ -22,15 +23,15 @@ export async function initializeDatabase() {
     isInitialized = true;
     return AppDataSource;
   } catch (error) {
-    console.error("❌ Error initializing database:", error);
+    console.error('❌ Error initializing database:', error);
     throw error;
   }
 }
 
-async function createDefaultAdmin() {
-  const adminUsername = process.env.ADMIN_USERNAME || "admin";
-  const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
-  const adminEmail = process.env.ADMIN_EMAIL || "admin@example.com";
+async function createDefaultAdmin(): Promise<void> {
+  const adminUsername = process.env['ADMIN_USERNAME'] ?? 'admin';
+  const adminPassword = process.env['ADMIN_PASSWORD'] ?? 'admin123';
+  const adminEmail = process.env['ADMIN_EMAIL'] ?? 'admin@example.com';
 
   const userRepository = AppDataSource.getRepository(User);
 
@@ -41,19 +42,16 @@ async function createDefaultAdmin() {
 
   if (existingAdmin) {
     // Update password if it changed (compare with hashed version)
-    const passwordMatch = await bcrypt.compare(
-      adminPassword,
-      existingAdmin.password
-    );
+    const passwordMatch = await bcrypt.compare(adminPassword, existingAdmin.password);
 
     if (!passwordMatch) {
       const hashedPassword = await bcrypt.hash(adminPassword, 10);
       existingAdmin.password = hashedPassword;
       existingAdmin.email = adminEmail;
       await userRepository.save(existingAdmin);
-      console.log("🔄 Admin user password updated");
+      console.warn('🔄 Admin user password updated');
     } else {
-      console.log("ℹ️  Admin user already exists");
+      console.warn('ℹ️  Admin user already exists');
     }
   } else {
     // Create new admin user
@@ -66,13 +64,13 @@ async function createDefaultAdmin() {
     });
 
     await userRepository.save(admin);
-    console.log("✅ Default admin user created");
+    console.warn('✅ Default admin user created');
   }
 }
 
-export function getDataSource() {
+export function getDataSource(): typeof AppDataSource {
   if (!AppDataSource.isInitialized) {
-    throw new Error("Database not initialized. Call initializeDatabase() first.");
+    throw new Error('Database not initialized. Call initializeDatabase() first.');
   }
   return AppDataSource;
 }

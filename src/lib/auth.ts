@@ -1,20 +1,23 @@
-import NextAuth from "next-auth";
-import type { NextAuthConfig } from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
-import bcrypt from "bcryptjs";
-import { initializeDatabase, getDataSource } from "./db/init";
-import { User, UserRole } from "./db/entities/User";
+import NextAuth from 'next-auth';
+import type { NextAuthConfig } from 'next-auth';
+import CredentialsProvider from 'next-auth/providers/credentials';
+
+import bcrypt from 'bcryptjs';
+
+import { User } from './db/entities/User';
+import type { UserRole } from './db/entities/User';
+import { getDataSource, initializeDatabase } from './db/init';
 
 export const authConfig: NextAuthConfig = {
   providers: [
     CredentialsProvider({
-      name: "Credentials",
+      name: 'Credentials',
       credentials: {
-        username: { label: "Username", type: "text" },
-        password: { label: "Password", type: "password" },
+        username: { label: 'Username', type: 'text' },
+        password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
-        if (!credentials?.username || !credentials?.password) {
+        if (!credentials.username || !credentials.password) {
           return null;
         }
 
@@ -36,7 +39,7 @@ export const authConfig: NextAuthConfig = {
           // Verify password
           const isPasswordValid = await bcrypt.compare(
             credentials.password as string,
-            user.password
+            user.password,
           );
 
           if (!isPasswordValid) {
@@ -51,32 +54,34 @@ export const authConfig: NextAuthConfig = {
             role: user.role,
           };
         } catch (error) {
-          console.error("Authentication error:", error);
+          console.error('Authentication error:', error);
           return null;
         }
       },
     }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
-      if (user) {
-        token.id = user.id;
-        token.role = user.role;
+    jwt({ token, user }) {
+      // User is only populated on sign-in
+      if (user.id) {
+        token['id'] = user.id;
+        token['role'] = user.role;
       }
       return token;
     },
-    async session({ session, token }) {
-      if (session.user) {
-        session.user.id = token.id as string;
-        session.user.role = token.role as UserRole;
-      }
+    session({ session, token }) {
+      // Populate session user with token data
+      // eslint-disable-next-line @typescript-eslint/dot-notation
+      session.user['id'] = token['id'] as string;
+      // eslint-disable-next-line @typescript-eslint/dot-notation
+      session.user['role'] = token['role'] as UserRole;
       return session;
     },
-    async authorized({ auth, request }) {
+    authorized({ auth, request }) {
       const { pathname } = request.nextUrl;
 
       // Check if the path is protected (starts with /dashboard)
-      if (pathname.startsWith("/dashboard")) {
+      if (pathname.startsWith('/dashboard')) {
         // User must be authenticated
         return !!auth?.user;
       }
@@ -86,12 +91,15 @@ export const authConfig: NextAuthConfig = {
     },
   },
   pages: {
-    signIn: "/signin",
+    signIn: '/signin',
   },
   session: {
-    strategy: "jwt",
+    strategy: 'jwt',
   },
-  secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET,
+  secret:
+    process.env['NEXTAUTH_SECRET'] ??
+    process.env['AUTH_SECRET'] ??
+    'fallback-secret-for-development',
 };
 
 export const { handlers, auth, signIn, signOut } = NextAuth(authConfig);

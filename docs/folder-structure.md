@@ -99,20 +99,21 @@ app/(auth)/signin/page.tsx → /signin  (not /auth/signin)
 ```
 
 **When to use**:
+
 - Grouping pages with shared layouts
 - Organizing related pages
 - Applying different layouts to different sections
 
 #### Special Files
 
-| File | Purpose | Required |
-|------|---------|----------|
-| `page.tsx` | Page component (creates route) | Yes (for route) |
-| `layout.tsx` | Shared layout | No |
-| `loading.tsx` | Loading UI (Suspense fallback) | No |
-| `error.tsx` | Error boundary | No |
-| `not-found.tsx` | 404 page | No |
-| `route.ts` | API route handler | Yes (for API) |
+| File            | Purpose                        | Required        |
+| --------------- | ------------------------------ | --------------- |
+| `page.tsx`      | Page component (creates route) | Yes (for route) |
+| `layout.tsx`    | Shared layout                  | No              |
+| `loading.tsx`   | Loading UI (Suspense fallback) | No              |
+| `error.tsx`     | Error boundary                 | No              |
+| `not-found.tsx` | 404 page                       | No              |
+| `route.ts`      | API route handler              | Yes (for API)   |
 
 #### Dynamic Routes
 
@@ -169,17 +170,20 @@ components/
 #### Component Organization
 
 **Base UI Components** (`ui/`):
+
 - Generic, reusable components
 - No business logic
 - Can be used across features
 - Examples: Button, Input, Card, Modal
 
 **Feature Components** (`features/`):
+
 - Specific to a feature domain
 - May contain business logic
 - Examples: UserCard, JobList
 
 **Form Components** (`forms/`):
+
 - Form-related components
 - Can include validation logic
 - Examples: LoginForm, UserForm
@@ -265,19 +269,23 @@ lib/
 #### Database (`lib/db/`)
 
 **Entities**: TypeORM entity definitions
+
 - One file per entity
 - PascalCase file names: `User.ts`, `JobApplication.ts`
 - File name matches class name
 
 **Repositories**: Custom database queries
+
 - Optional - use when you need complex queries
 - Extends TypeORM repository
 
 **Migrations**: Database schema changes
+
 - Timestamp-based naming
 - Never modify existing migrations
 
 **Seeds**: Test data or default data
+
 - For development and testing
 - Idempotent (can run multiple times)
 
@@ -318,6 +326,7 @@ export function addDays(date: Date, days: number): Date {
 #### Hooks (`lib/hooks/`)
 
 **Custom React hooks**:
+
 - Must start with `use` prefix
 - Can use other hooks
 - Return reusable logic
@@ -459,18 +468,18 @@ import { Button } from '../../../components/ui/Button';
 
 ## File Naming Summary
 
-| Type | Naming Convention | Example |
-|------|------------------|---------|
-| React Component | PascalCase.tsx | `UserCard.tsx` |
-| Page | page.tsx | `app/users/page.tsx` |
-| Layout | layout.tsx | `app/layout.tsx` |
-| API Route | route.ts | `app/api/users/route.ts` |
-| Utility | camelCase.ts | `formatDate.ts` |
-| Hook | use + camelCase.ts | `useAuth.ts` |
-| Type Definitions | camelCase.ts | `user.ts`, `api.ts` |
-| Entity | PascalCase.ts | `User.ts` |
-| Service | camelCase.ts | `userService.ts` |
-| Test | *.test.tsx or *.spec.tsx | `UserCard.test.tsx` |
+| Type             | Naming Convention        | Example                  |
+| ---------------- | ------------------------ | ------------------------ |
+| React Component  | PascalCase.tsx           | `UserCard.tsx`           |
+| Page             | page.tsx                 | `app/users/page.tsx`     |
+| Layout           | layout.tsx               | `app/layout.tsx`         |
+| API Route        | route.ts                 | `app/api/users/route.ts` |
+| Utility          | camelCase.ts             | `formatDate.ts`          |
+| Hook             | use + camelCase.ts       | `useAuth.ts`             |
+| Type Definitions | camelCase.ts             | `user.ts`, `api.ts`      |
+| Entity           | PascalCase.ts            | `User.ts`                |
+| Service          | camelCase.ts             | `userService.ts`         |
+| Test             | _.test.tsx or _.spec.tsx | `UserCard.test.tsx`      |
 
 ---
 

@@ -42,6 +42,7 @@ app/api/
 ```typescript
 // app/api/users/route.ts
 import { NextRequest, NextResponse } from 'next/server';
+
 import { requireAuth } from '@/lib/auth/utils';
 
 export async function GET(request: NextRequest) {
@@ -50,10 +51,7 @@ export async function GET(request: NextRequest) {
     // Implementation
     return NextResponse.json({ data: users });
   } catch (error) {
-    return NextResponse.json(
-      { error: 'Failed to fetch users' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to fetch users' }, { status: 500 });
   }
 }
 
@@ -64,10 +62,7 @@ export async function POST(request: NextRequest) {
     // Validation & implementation
     return NextResponse.json({ data: user }, { status: 201 });
   } catch (error) {
-    return NextResponse.json(
-      { error: error.message },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: error.message }, { status: 400 });
   }
 }
 ```
@@ -78,13 +73,13 @@ export async function POST(request: NextRequest) {
 
 ### Standard Methods
 
-| Method | Purpose | Status Code (Success) |
-|--------|---------|----------------------|
-| `GET` | Retrieve resource(s) | 200 OK |
-| `POST` | Create new resource | 201 Created |
-| `PUT` | Update entire resource | 200 OK |
-| `PATCH` | Partial update | 200 OK |
-| `DELETE` | Delete resource | 204 No Content or 200 OK |
+| Method   | Purpose                | Status Code (Success)    |
+| -------- | ---------------------- | ------------------------ |
+| `GET`    | Retrieve resource(s)   | 200 OK                   |
+| `POST`   | Create new resource    | 201 Created              |
+| `PUT`    | Update entire resource | 200 OK                   |
+| `PATCH`  | Partial update         | 200 OK                   |
+| `DELETE` | Delete resource        | 204 No Content or 200 OK |
 
 ### Implementation
 
@@ -173,14 +168,11 @@ export async function POST(request: NextRequest) {
           error: 'Validation failed',
           details: error.errors,
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
 ```
@@ -276,17 +268,17 @@ return NextResponse.json<ApiResponse<User>>({
 
 ### HTTP Status Codes
 
-| Code | Meaning | When to Use |
-|------|---------|-------------|
-| 200 | OK | Successful GET, PUT, PATCH, DELETE |
-| 201 | Created | Successful POST |
-| 204 | No Content | Successful DELETE (no body) |
-| 400 | Bad Request | Validation errors, malformed request |
-| 401 | Unauthorized | Not authenticated |
-| 403 | Forbidden | Authenticated but not authorized |
-| 404 | Not Found | Resource doesn't exist |
-| 409 | Conflict | Duplicate resource (e.g., email exists) |
-| 500 | Internal Server Error | Unexpected server errors |
+| Code | Meaning               | When to Use                             |
+| ---- | --------------------- | --------------------------------------- |
+| 200  | OK                    | Successful GET, PUT, PATCH, DELETE      |
+| 201  | Created               | Successful POST                         |
+| 204  | No Content            | Successful DELETE (no body)             |
+| 400  | Bad Request           | Validation errors, malformed request    |
+| 401  | Unauthorized          | Not authenticated                       |
+| 403  | Forbidden             | Authenticated but not authorized        |
+| 404  | Not Found             | Resource doesn't exist                  |
+| 409  | Conflict              | Duplicate resource (e.g., email exists) |
+| 500  | Internal Server Error | Unexpected server errors                |
 
 ### Centralized Error Handling
 
@@ -296,7 +288,7 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public statusCode: number = 500,
-    public details?: unknown
+    public details?: unknown,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -331,13 +323,11 @@ export class ValidationError extends ApiError {
 ### Using Custom Errors
 
 ```typescript
-import { NotFoundError, ValidationError } from '@/lib/utils/errors';
 import { z } from 'zod';
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { id: string } }
-) {
+import { NotFoundError, ValidationError } from '@/lib/utils/errors';
+
+export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
   try {
     const user = await UserRepository.findOne({ where: { id: params.id } });
 
@@ -350,15 +340,12 @@ export async function GET(
     if (error instanceof ApiError) {
       return NextResponse.json(
         { error: error.message, details: error.details },
-        { status: error.statusCode }
+        { status: error.statusCode },
       );
     }
 
     console.error('Unexpected error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
 ```
@@ -371,18 +358,15 @@ export async function GET(
 
 ```typescript
 // middleware.ts
+import { getToken } from 'next-auth/jwt';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { getToken } from 'next-auth/jwt';
 
 export async function middleware(request: NextRequest) {
   const token = await getToken({ req: request });
 
   if (!token && request.nextUrl.pathname.startsWith('/api/protected')) {
-    return NextResponse.json(
-      { error: 'Unauthorized' },
-      { status: 401 }
-    );
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   return NextResponse.next();
@@ -398,8 +382,9 @@ export const config = {
 ```typescript
 // lib/auth/utils.ts
 import { getServerSession } from 'next-auth';
+
 import { authOptions } from '@/lib/auth';
-import { UnauthorizedError, ForbiddenError } from '@/lib/utils/errors';
+import { ForbiddenError, UnauthorizedError } from '@/lib/utils/errors';
 
 export async function requireAuth() {
   const session = await getServerSession(authOptions);
@@ -423,7 +408,7 @@ export async function requireAdmin() {
 ```typescript
 export async function POST(request: NextRequest) {
   try {
-    const session = await requireAdmin();  // Throws if not admin
+    const session = await requireAdmin(); // Throws if not admin
 
     const body = await request.json();
     // ... implementation
@@ -431,10 +416,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ data: user }, { status: 201 });
   } catch (error) {
     if (error instanceof ApiError) {
-      return NextResponse.json(
-        { error: error.message },
-        { status: error.statusCode }
-      );
+      return NextResponse.json({ error: error.message }, { status: error.statusCode });
     }
     // ...
   }

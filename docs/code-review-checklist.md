@@ -134,7 +134,7 @@ This checklist should be used when reviewing pull requests to ensure code qualit
 
 - [ ] No unnecessary re-renders (React.memo, useMemo, useCallback)
 - [ ] Database queries are optimized
-- [ ] Only necessary data is fetched (no SELECT *)
+- [ ] Only necessary data is fetched (no SELECT \*)
 - [ ] Pagination implemented for large lists
 - [ ] Images optimized (use next/image)
 - [ ] No memory leaks (cleanup in useEffect)
@@ -294,6 +294,7 @@ Not blocking approval, but worth considering.
 Great work! Code is clean, well-structured, and follows all standards.
 
 **Highlights**:
+
 - Excellent error handling
 - Clear component structure
 - Proper TypeScript usage

@@ -1,12 +1,15 @@
-"use client";
+'use client';
 
-import { useSession, signOut } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { signOut, useSession } from 'next-auth/react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import LogoutIcon from '@mui/icons-material/Logout';
+import PeopleIcon from '@mui/icons-material/People';
 import {
   AppBar,
   Box,
-  Toolbar,
-  Typography,
   Button,
   Container,
   Drawer,
@@ -15,35 +18,34 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-} from "@mui/material";
-import DashboardIcon from "@mui/icons-material/Dashboard";
-import PeopleIcon from "@mui/icons-material/People";
-import LogoutIcon from "@mui/icons-material/Logout";
-import Link from "next/link";
+  Toolbar,
+  Typography,
+} from '@mui/material';
+
+import { UserRole } from '@/lib/db/entities/User';
 
 const drawerWidth = 240;
 
 export default function DashboardLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: Readonly<{ children: React.ReactNode }>): React.JSX.Element {
   const { data: session, status } = useSession();
   const router = useRouter();
 
-  const handleSignOut = async () => {
-    await signOut({ redirect: false });
-    router.push("/signin");
+  const handleSignOut = (): void => {
+    void signOut({ redirect: false }).then(() => {
+      router.push('/signin');
+    });
   };
 
-  if (status === "loading") {
+  if (status === 'loading') {
     return (
       <Box
         sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "100vh",
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          minHeight: '100vh',
         }}
       >
         <Typography>Loading...</Typography>
@@ -52,36 +54,33 @@ export default function DashboardLayout({
   }
 
   return (
-    <Box sx={{ display: "flex" }}>
-      <AppBar
-        position="fixed"
-        sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}
-      >
+    <Box sx={{ display: 'flex' }}>
+      <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}>
         <Toolbar>
-          <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1 }}>
+          <Typography noWrap component="div" sx={{ flexGrow: 1 }} variant="h6">
             Job Management System
           </Typography>
-          <Typography variant="body1" sx={{ mr: 2 }}>
-            {session?.user?.name}
+          <Typography sx={{ mr: 2 }} variant="body1">
+            {session?.user.name}
           </Typography>
-          <Button color="inherit" onClick={handleSignOut} startIcon={<LogoutIcon />}>
+          <Button color="inherit" startIcon={<LogoutIcon />} onClick={handleSignOut}>
             Sign Out
           </Button>
         </Toolbar>
       </AppBar>
       <Drawer
-        variant="permanent"
         sx={{
           width: drawerWidth,
           flexShrink: 0,
           [`& .MuiDrawer-paper`]: {
             width: drawerWidth,
-            boxSizing: "border-box",
+            boxSizing: 'border-box',
           },
         }}
+        variant="permanent"
       >
         <Toolbar />
-        <Box sx={{ overflow: "auto" }}>
+        <Box sx={{ overflow: 'auto' }}>
           <List>
             <ListItem disablePadding>
               <ListItemButton component={Link} href="/dashboard">
@@ -91,7 +90,7 @@ export default function DashboardLayout({
                 <ListItemText primary="Dashboard" />
               </ListItemButton>
             </ListItem>
-            {session?.user?.role === "admin" && (
+            {session?.user.role === UserRole.ADMIN && (
               <ListItem disablePadding>
                 <ListItemButton component={Link} href="/dashboard/users">
                   <ListItemIcon>

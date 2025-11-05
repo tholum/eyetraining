@@ -106,11 +106,11 @@ deletedAt?: Date;  // For soft deletes
 **Prefix with** `is_`, `has_`, `can_`, or `should_`
 
 ```typescript
-is_active
-is_verified
-has_profile
-can_edit
-should_notify
+is_active;
+is_verified;
+has_profile;
+can_edit;
+should_notify;
 ```
 
 ---
@@ -121,14 +121,14 @@ should_notify
 
 ```typescript
 import {
-  Entity,
-  PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
-  UpdateDateColumn,
+  Entity,
+  JoinColumn,
   ManyToOne,
   OneToMany,
-  JoinColumn,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 import type { Relation } from 'typeorm';
 
@@ -149,7 +149,7 @@ export class User {
   lastName!: string;
 
   // Password (hashed)
-  @Column({ select: false })  // Don't select by default
+  @Column({ select: false }) // Don't select by default
   password!: string;
 
   // Enums
@@ -248,7 +248,7 @@ export class JobApplication {
   user!: Relation<User>;
 
   @Column({ name: 'user_id' })
-  userId!: number;  // Store FK explicitly for queries
+  userId!: number; // Store FK explicitly for queries
 }
 ```
 
@@ -262,7 +262,7 @@ export class JobApplication {
 export class User {
   @ManyToMany(() => Role, (role) => role.users)
   @JoinTable({
-    name: 'user_roles',  // Junction table name
+    name: 'user_roles', // Junction table name
     joinColumn: { name: 'user_id', referencedColumnName: 'id' },
     inverseJoinColumn: { name: 'role_id', referencedColumnName: 'id' },
   })
@@ -357,11 +357,13 @@ export class CreateUsersTable1699123456789 implements MigrationInterface {
 #### ✅ Do
 
 - **Generate migrations** from entity changes:
+
   ```bash
   npm run migration:generate -- -n CreateUsersTable
   ```
 
 - **Test migrations** in development before deploying:
+
   ```bash
   npm run migration:run
   npm run migration:revert  # Test rollback
@@ -409,11 +411,11 @@ Add indexes for columns that are frequently used in:
 
 ```typescript
 @Entity('users')
-@Index('idx_email', ['email'])  // Single column
-@Index('idx_user_role', ['userId', 'role'])  // Composite
+@Index('idx_email', ['email']) // Single column
+@Index('idx_user_role', ['userId', 'role']) // Composite
 export class User {
   @Column({ unique: true })
-  @Index()  // Or add directly on column
+  @Index() // Or add directly on column
   email!: string;
 
   @Column({ name: 'user_id' })
@@ -445,17 +447,17 @@ uniq_profiles_user_id
 
 ### PostgreSQL Type Mapping
 
-| TypeScript Type | PostgreSQL Type | TypeORM Decorator |
-|----------------|-----------------|-------------------|
-| `string` | `varchar` | `@Column({ length: 255 })` |
-| `string` (long) | `text` | `@Column('text')` |
-| `number` (integer) | `integer` | `@Column('integer')` |
-| `number` (decimal) | `decimal` | `@Column('decimal', { precision: 10, scale: 2 })` |
-| `boolean` | `boolean` | `@Column('boolean')` |
-| `Date` | `timestamp` | `@Column('timestamp')` |
-| `enum` | `text` or `enum` | `@Column('text')` (we use text) |
-| `object` | `jsonb` | `@Column('jsonb')` |
-| `Buffer` | `bytea` | `@Column('bytea')` |
+| TypeScript Type    | PostgreSQL Type  | TypeORM Decorator                                 |
+| ------------------ | ---------------- | ------------------------------------------------- |
+| `string`           | `varchar`        | `@Column({ length: 255 })`                        |
+| `string` (long)    | `text`           | `@Column('text')`                                 |
+| `number` (integer) | `integer`        | `@Column('integer')`                              |
+| `number` (decimal) | `decimal`        | `@Column('decimal', { precision: 10, scale: 2 })` |
+| `boolean`          | `boolean`        | `@Column('boolean')`                              |
+| `Date`             | `timestamp`      | `@Column('timestamp')`                            |
+| `enum`             | `text` or `enum` | `@Column('text')` (we use text)                   |
+| `object`           | `jsonb`          | `@Column('jsonb')`                                |
+| `Buffer`           | `bytea`          | `@Column('bytea')`                                |
 
 ### SQLite Compatibility
 
@@ -503,7 +505,7 @@ import { IsEmail, Length } from 'class-validator';
 
 @Entity('users')
 export class User {
-  @IsEmail()  // Don't use class-validator in entities
+  @IsEmail() // Don't use class-validator in entities
   @Column()
   email!: string;
 }
@@ -523,7 +525,7 @@ export const createUserSchema = z.object({
 // In API route
 export async function POST(req: Request) {
   const body = await req.json();
-  const validated = createUserSchema.parse(body);  // Validate here
+  const validated = createUserSchema.parse(body); // Validate here
   // ... save to database
 }
 ```
@@ -559,6 +561,7 @@ createdAt!: Date;
 5. **Store foreign key columns explicitly** (`userId` alongside `user` relation)
 6. **Use transactions** for operations that modify multiple tables
 7. **Soft delete** when you need audit trails:
+
    ```typescript
    @DeleteDateColumn({ name: 'deleted_at' })
    deletedAt?: Date;
@@ -576,6 +579,7 @@ createdAt!: Date;
 4. **Don't create indexes** on every column (over-indexing)
 5. **Don't use `CASCADE` deletes** without careful consideration
 6. **Avoid `*` in queries** - select only needed columns:
+
    ```typescript
    // ❌ Bad
    const users = await userRepository.find();
@@ -587,6 +591,7 @@ createdAt!: Date;
    ```
 
 7. **Don't load relations** unless needed:
+
    ```typescript
    // ❌ Bad - Always loads all job applications
    const user = await userRepository.findOne({
@@ -613,7 +618,7 @@ export const AppDataSource = new DataSource({
   database: './dev.db',
   entities: ['src/lib/db/entities/**/*.ts'],
   migrations: ['src/lib/db/migrations/**/*.ts'],
-  synchronize: false,  // Use migrations even in dev
+  synchronize: false, // Use migrations even in dev
   logging: true,
 });
 ```
@@ -626,7 +631,7 @@ export const AppDataSource = new DataSource({
   url: process.env.DATABASE_URL,
   entities: ['dist/lib/db/entities/**/*.js'],
   migrations: ['dist/lib/db/migrations/**/*.js'],
-  synchronize: false,  // NEVER true in production
+  synchronize: false, // NEVER true in production
   logging: false,
   ssl: { rejectUnauthorized: false },
 });

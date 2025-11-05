@@ -9,6 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Essential Commands
 
 ### Development
+
 ```bash
 npm run dev                    # Start dev server (localhost:3000)
 npm run dev:external           # Start dev server on 172.18.23.80:8001
@@ -17,6 +18,7 @@ npm start                      # Start production server
 ```
 
 ### Code Quality (Run before commits!)
+
 ```bash
 npm run check                  # Run all checks (format, lint, type-check)
 npm run check:fix              # Auto-fix formatting and linting issues
@@ -28,6 +30,7 @@ npm run type-check             # Check TypeScript types
 ```
 
 ### Database Migrations
+
 ```bash
 npm run migration:run          # Run pending migrations
 npm run migration:revert       # Revert last migration
@@ -41,6 +44,7 @@ npm run migration:create -- src/lib/db/migrations/MigrationName    # Create empt
 ## Architecture Overview
 
 ### Technology Stack
+
 - **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript (strict mode)
 - **UI Library**: Material UI (MUI) v7 - **No Tailwind CSS**
@@ -52,6 +56,7 @@ npm run migration:create -- src/lib/db/migrations/MigrationName    # Create empt
 ### Key Architectural Patterns
 
 #### 1. Database Layer (TypeORM)
+
 - **Location**: `src/lib/db/`
 - **Entities**: TypeORM entities in `entities/` (e.g., `User.ts`)
 - **Migrations**: All schema changes in `migrations/` directory
@@ -62,11 +67,13 @@ npm run migration:create -- src/lib/db/migrations/MigrationName    # Create empt
 ```typescript
 // Database is initialized automatically, access via:
 import { getDataSource } from '@/lib/db/init';
+
 const dataSource = getDataSource();
 const userRepo = dataSource.getRepository(User);
 ```
 
 #### 2. Authentication (NextAuth)
+
 - **Configuration**: `src/lib/auth.ts`
 - **Provider**: Credentials-based (username/password with bcrypt)
 - **Session**: JWT strategy
@@ -84,6 +91,7 @@ const { data: session } = useSession();
 ```
 
 #### 3. Validation Layer
+
 - **Location**: `src/lib/validations/`
 - **Tool**: Zod schemas for all input validation
 - **Pattern**: Define schema → infer TypeScript types
@@ -91,11 +99,14 @@ const { data: session } = useSession();
 
 ```typescript
 // Example from lib/validations/user.ts:
-const createUserSchema = z.object({ /* ... */ });
+const createUserSchema = z.object({
+  /* ... */
+});
 type CreateUserInput = z.infer<typeof createUserSchema>;
 ```
 
 #### 4. API Routes
+
 - **Location**: `src/app/api/`
 - **Structure**: RESTful with Next.js route handlers (`route.ts`)
 - **Standard Pattern**:
@@ -111,6 +122,7 @@ type CreateUserInput = z.infer<typeof createUserSchema>;
 ```
 
 #### 5. Component Architecture
+
 - **Location**: `src/components/`
 - **Organization**:
   - `ui/` - Base reusable components (Button, Input, etc.)
@@ -121,6 +133,7 @@ type CreateUserInput = z.infer<typeof createUserSchema>;
 - **Styling**: MUI `sx` prop (no Tailwind CSS)
 
 #### 6. Theme System
+
 - **Configuration**: `src/theme/theme.ts`
 - **Provider**: `ThemeRegistry.tsx` wraps the app
 - **Typography**: Uses Geist Sans font (Next.js font optimization)
@@ -176,6 +189,7 @@ import { Button } from '../../../components/ui/Button';
 ## Critical Development Standards
 
 ### Naming Conventions (Strictly Enforced)
+
 - **Variables/Functions**: `camelCase` (e.g., `userData`, `getUserById()`)
 - **Components/Classes/Interfaces**: `PascalCase` (e.g., `UserCard`, `User`)
 - **Constants**: `SCREAMING_SNAKE_CASE` (e.g., `MAX_RETRIES`)
@@ -184,11 +198,13 @@ import { Button } from '../../../components/ui/Button';
 - **TypeORM Entities**: Class in `PascalCase`, properties in `camelCase`
 
 ### TypeScript Requirements
+
 - **Strict mode enabled**: No `any` types allowed (use `unknown` if needed)
 - **Explicit return types**: Recommended for exported functions
 - **No unused variables**: `noUnusedLocals` and `noUnusedParameters` enabled
 
 ### Security Considerations
+
 - **Never** commit secrets (use `.env.local`, not tracked by git)
 - **Always** validate user input with Zod schemas
 - **Always** sanitize error messages (don't expose internals)
@@ -196,6 +212,7 @@ import { Button } from '../../../components/ui/Button';
 - **Hash** passwords with bcrypt (already implemented)
 
 ### Code Quality Rules
+
 - **ESLint**: Strict rules with security and code quality plugins
 - **Prettier**: Auto-formats code (single quotes, 2-space indent)
 - **Import Sorting**: Automatic via Prettier plugin (React → Next.js → MUI → third-party → local)
@@ -205,12 +222,14 @@ import { Button } from '../../../components/ui/Button';
 ### Modifying the Schema
 
 1. **Update Entity** (e.g., `src/lib/db/entities/User.ts`):
+
 ```typescript
 @Column({ nullable: true })
 phoneNumber?: string;
 ```
 
 2. **Generate Migration**:
+
 ```bash
 npm run migration:generate -- -n AddPhoneNumber
 ```
@@ -218,6 +237,7 @@ npm run migration:generate -- -n AddPhoneNumber
 3. **Review Generated Migration** in `src/lib/db/migrations/`
 
 4. **Run Migration**:
+
 ```bash
 npm run migration:run
 ```
@@ -235,6 +255,7 @@ npm run migration:run
 ## Testing & Verification
 
 Before committing:
+
 ```bash
 npm run check:fix    # Auto-fix issues
 npm run type-check   # Verify types
@@ -244,6 +265,7 @@ npm run build        # Test production build
 ## Environment Setup
 
 Copy `.env.example` to `.env.local` and configure:
+
 - `DATABASE_URL`: Database connection (SQLite or PostgreSQL)
 - `NEXTAUTH_SECRET`: Random secret for JWT signing
 - `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_EMAIL`: Default admin user
@@ -251,6 +273,7 @@ Copy `.env.example` to `.env.local` and configure:
 ## Documentation
 
 Comprehensive documentation in `docs/` folder:
+
 - `naming-conventions.md` - Variable, function, file naming
 - `folder-structure.md` - Project organization
 - `typescript-standards.md` - TypeScript usage patterns

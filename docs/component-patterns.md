@@ -94,6 +94,7 @@ export default UserForm;
 ### Server Components (Default)
 
 **Use for**:
+
 - Data fetching
 - Accessing backend resources
 - Keeping sensitive information on server
@@ -119,6 +120,7 @@ export default async function UsersPage() {
 ### Client Components
 
 **Use for**:
+
 - Interactivity (onClick, onChange, etc.)
 - State management (useState, useReducer)
 - Effects (useEffect)
@@ -200,7 +202,7 @@ interface ComponentProps {
   description?: string;
 
   // Optional with default value
-  isActive?: boolean;  // Default in destructuring
+  isActive?: boolean; // Default in destructuring
 
   // Callback (always optional unless truly required)
   onClick?: () => void;
@@ -211,8 +213,8 @@ export function Component({
   id,
   name,
   description,
-  isActive = true,  // Default value
-  onClick
+  isActive = true, // Default value
+  onClick,
 }: ComponentProps) {}
 ```
 
@@ -367,22 +369,19 @@ useEffect(() => {
 ```typescript
 // ❌ Bad - Effect waterfall
 useEffect(() => {
-  fetchUser(userId).then(user => setUser(user));
+  fetchUser(userId).then((user) => setUser(user));
 }, [userId]);
 
 useEffect(() => {
   if (user) {
-    fetchPosts(user.id).then(posts => setPosts(posts));
+    fetchPosts(user.id).then((posts) => setPosts(posts));
   }
 }, [user]);
 
 // ✅ Good - Fetch together
 useEffect(() => {
   const fetchData = async () => {
-    const [user, posts] = await Promise.all([
-      fetchUser(userId),
-      fetchPosts(userId),
-    ]);
+    const [user, posts] = await Promise.all([fetchUser(userId), fetchPosts(userId)]);
     setUser(user);
     setPosts(posts);
   };
@@ -500,10 +499,13 @@ export const UserCard = memo(function UserCard({ user }: UserCardProps) {
 ### useCallback
 
 ```typescript
-const handleDelete = useCallback(async (id: number) => {
-  await deleteUser(id);
-  refetchUsers();
-}, [refetchUsers]);  // Only recreate if refetchUsers changes
+const handleDelete = useCallback(
+  async (id: number) => {
+    await deleteUser(id);
+    refetchUsers();
+  },
+  [refetchUsers],
+); // Only recreate if refetchUsers changes
 ```
 
 ### useMemo
