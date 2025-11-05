@@ -4,7 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:external": "next dev -H 172.18.23.80 -p 8001",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

@@ -11,8 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Development
 
 ```bash
-npm run dev                    # Start dev server (localhost:3000)
-npm run dev:external           # Start dev server on 172.18.23.80:8001
+npm run dev                    # Start dev server (uses PORT and HOSTNAME from .env)
 npm run build                  # Build for production
 npm start                      # Start production server
 ```
